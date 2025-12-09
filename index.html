@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Aulas | Semana 16 - Deus é Bom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --text: #333;
+            --text-light: #7f8c8d;
+            --border: #bdc3c7;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 14px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--secondary);
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Botões principais */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Conteúdo principal */
+        main {
+            padding: 30px 0;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title h2 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* Cartão de informação da aula */
+        .lesson-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-light);
+            background-color: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .meta-item i {
+            color: var(--secondary);
+        }
+
+        .lesson-content {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .text-block {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .text-block:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* Seção de processamento */
+        .processing-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--warning);
+        }
+
+        .processing-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .processing-header i {
+            font-size: 28px;
+            color: var(--warning);
+        }
+
+        .processing-header h3 {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .processing-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #fef9e7;
+            border-radius: var(--radius);
+        }
+
+        .processing-timer {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--warning);
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .processing-message {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 13px;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-list {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .lesson-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: white;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            border-left: 3px solid var(--secondary);
+            transition: transform 0.2s ease;
+        }
+
+        .lesson-item:hover {
+            transform: translateX(5px);
+        }
+
+        .lesson-item-time {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .lesson-item-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pending {
+            color: var(--warning);
+        }
+
+        .status-ready {
+            color: var(--success);
+        }
+
+        /* Modal para impressão */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .print-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .print-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .print-option:hover {
+            background-color: #e9ecef;
+            border-color: var(--secondary);
+        }
+
+        .print-option i {
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .print-option h4 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .print-option p {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+
+        .footer-info {
+            font-size: 12px;
+            color: #bdc3c7;
+            max-width: 300px;
+        }
+
+        .copyright {
+            text-align: center;
+            width: 100%;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .lesson-header {
+                flex-direction: column;
+            }
+            
+            .lesson-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .print-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>Organizador de <span>Aulas</span></h1>
+                </div>
+                <div class="header-controls">
+                    <button class="btn btn-primary" id="printBtn">
+                        <i class="fas fa-print"></i> Imprimir/PDF
+                    </button>
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <i class="fas fa-download"></i> Baixar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <div class="page-title">
+            <h2>Conteúdo Completo da Aula</h2>
+            <p>Semana 16 | Primeiro Ano | A25 | Semestre Dois</p>
+        </div>
+
+        <!-- Cartão da Aula -->
+        <div class="lesson-card" id="lessonContent">
+            <div class="lesson-header">
+                <div>
+                    <h2 style="color: var(--primary); margin-bottom: 5px;">Deus é Bom</h2>
+                    <p style="color: var(--text-light); font-size: 13px;">Por Bill Johnson | Atribuição</p>
+                </div>
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Semana 16</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Primeiro Ano</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-hashtag"></i>
+                        <span>A25</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-book"></i>
+                        <span>Semestre Dois</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="text-block">Eu amo o conceito dos valores fundamentais que o pastor Dan e outros vêm montando para todos nós há um bom tempo.</div>
+                
+                <div class="text-block">É tão útil. Me ajuda a pensar em termos de parâmetros. O Reino está alicerçado a esses valores. Isso me ajuda na compreensão dos alicerces que o Reino têm. Porque o Senhor nos revela o Reino em níveis e a primeira medida de revelação que Ele nos dá referente ao Seu mundo está ligada à natureza.</div>
+                
+                <div class="text-block">A semeadura e colheita. Sabemos que se você for misericordioso, você recebe misericórdia. Isso começa com, se você planta milho, você colhe milho.</div>
+                
+                <div class="text-block">"Então Ele nos mostra uma verdade espiritual conectada a uma verdade natural. E há muitas dessas coisas. Nascido de novo. Nascimento natural.</div>
+                
+                <div class="text-block">Nascimento espiritual ligado a coisas espirituais. Mas o que Ele quer fazer é nos ensinar sobre o Seu mundo que não tem paralelo terrestre.</div>
+                
+                <div class="text-block">Mas ele não pode. Ele não pode colocá-lo em uma base defeituosa. É muito importante para mim. Chamamos de valores fundamentais, chame como preferir.</div>
+                
+                <div class="text-block">Doutrinas básicas pelas quais vivemos. Não importa para mim como você rotula. É importante para a forma como eu funciono e penso</div>
+                
+                <div class="text-block">"Se eu estiver praticando o fundamento bem, o fato de que esses fundamentos básicos de compreensão estarem em prática faz com que eu atraia revelação.</div>
+                
+                <div class="text-block">"É como o alicerce de uma casa, leva mais tempo para ser construído, do que a própria casa em si."</div>
+                
+                <div class="text-block">Estávamos conversando com algumas pessoas hoje e eles nos disseram que cada prédio em Dubai tem o alicerce construido com 61 metros de profundidade</div>
+                
+                <div class="text-block">"por conta da areia que eles cavam até chegar ao solo firme. E então ;quando esses alicerces estão realmente firmes, o prédio é construído rapidamente."</div>
+                
+                <div class="text-block">E, se conseguirmos manter esses fundamentos intactos não apenas para que possamos repeti-los, mas para que eles afetem a forma como vivemos.</div>
+                
+                <div class="text-block">"Eles afetam a forma como pensamos. Eles afetam a forma como vemos. Quando isso está firmado, então é realmente incrível. Eu tenho visto isso há anos."</div>
+                
+                <div class="text-block">É incrível a rapidez com que uma pessoa obtém entendimento a respeito de outros assuntos. E é isso que eu espero que aconteça para todos nós, porque estamos todos em um processo.</div>
+                
+                <div class="text-block">Estamos todos crescendo. E estou feliz por você estar aqui. O valor fundamental com o qual tenho o privilégio de abordar é a bondade de Deus.</div>
+                
+                <div class="text-block">E há alguns anos e por um bom tempo, eu começava quase todos os cultos declarando que Deus está de bom humor.</div>
+                
+                <div class="text-block">E não é como se alguém argumentasse contra isso, mas ao mesmo tempo isso pegou todo mundo de surpresa e eles diziam: Não, espere um minuto, Ele está mesmo?</div>
+                
+                <div class="text-block">E isso não significa que Deus não se entristeça com algumas coisas. E não é que Ele não esteja, você sabe, preocupado ou querendo lidar com isso ou aquilo no mundo.</div>
+                
+                <div class="text-block">Isso é irrelevante. A questão é que eu sei que Ele se agrada de mim e Ele é muito confiante e muito intencional com minha vida.</div>
+                
+                <div class="text-block">"Ele me dá promessas porque Ele já visitou o meu futuro e Ele me traz uma palavra que é necessária para me levar até lá."</div>
+                
+                <div class="text-block">E Ele é um pai. Ele é um bom pai. E então, quando eu digo que Deus está de bom humor, é exatamente isso que quero dizer. Ele realmente está.</div>
+                
+                <div class="text-block">"Ele é um perfeito, perfeito pai . E isso me leva ao que eu acho que é o nosso ponto de partida."</div>
+                
+                <div class="text-block">"Jesus é nosso salvador. Seu nome é o único nome pelo qual uma pessoa pode e deve ser salva. Mas Jesus veio com um propósito muito específico."</div>
+                
+                <div class="text-block">"Uma vez eu fiz uma lista. Eu examinei o Novo Testamento procurando cada frase cada indicação sutil do porquê Jesus veio à Terra."</div>
+                
+                <div class="text-block">Assim, todos nós poderíamos fazer uma lista apenas usando o nosso senso comum e isso não exigiria um estudo profundo. Mas eu queria encontrar tudo.</div>
+                
+                <div class="text-block">E eu descobri tantas coisas enquanto eu fazia essa lista. Ele veio para destruir as obras do maligno. Nós sabemos que Ele veio para fazer uma espetáculo público</div>
+                
+                <div class="text-block">"sobre o fracasso absoluto do inimigo, mostrar a todos que o inimigo foi derrotado. Nós sabemos que Ele veio para estabelecer não apenas a existência, mas a consciência"</div>
+                
+                <div class="text-block">"da existência do Reino de Deus para o agora. Porque Ele disse: "Arrependam-se, pois o Reino dos céus está próximo" Está ao seu alcance. Está aqui e agora."</div>
+                
+                <div class="text-block">Ele curava alguém. E Ele dizia que o Reino veio sobre você. Então Ele estava anunciando a realidade do domínio de Deus no tempo presente, o domínio do Rei. E então sabemos que Ele veio para estabelecer a constatação e abrir a possibilidade de descoberta do Reino de Deus para nós.</div>
+                
+                <div class="text-block">Sabemos que Ele veio para morrer em nosso lugar. Claro, isso é o óbvio. Ele veio para nos salvar. Ele veio para morrer no meu lugar.</div>
+                
+                <div class="text-block">Ele veio para tomar a minha punição pelo pecado para que eu pudesse receber a Sua recompensa que é a vida eterna.</div>
+                
+                <div class="text-block">Algo que nenhum de nós jamais poderia ganhar ou merecer.</div>
+                
+                <div class="text-block">Mas ainda assim Ele tomou o que eu merecia para que eu pudesse receber o que Ele merecia.</div>
+                
+                <div class="text-block">E a lista é realmente impressionante. E eu lembro de ter investido uma parte da minha vida no início do meu ministério pastoral apenas para procurar por essas essas respostas.</div>
+                
+                <div class="text-block">E é uma loucura para mim dizer isso para você, mas eu não entendi o ponto principal. Eu tenho essa lista bonita com pontos muito importantes</div>
+                
+                <div class="text-block">mas eles são todos subpontos de um ponto principal. E passou completamente despercebido Jesus veio para revelar o Pai. Todas as outras coisas que Ele veio fazer.</div>
+                
+                <div class="text-block">Todas as outras manifestações. Destruir as obras do maligno trazer cura, trazer libertação demonstrar o reino e todas essas coisas que colocamos na lista.</div>
+                
+                <div class="text-block">Todas essas coisas foram manifestaçoes do propósito principal de sua vinda. Ele veio revelar para o Pai. Se você estiver interessado nesse tipo de estudo sobre Jesus</div>
+                
+                <div class="text-block">revelando o Pai, você não encontrará lugar melhor do que o evangelho de João. E honestamente, você pode ler do capítulo 5 até o capítulo 16</div>
+                
+                <div class="text-block">e você verá uma revelação tão profunda sobre Jesus vindo para revelar o Pai. Ele faz declarações como essa. Ele diz: eu não falo nada a menos que eu tenha ouvido o meu Pai falar primeiro.</div>
+                
+                <div class="text-block">E então ele diz: eu não faço nada a menos que eu tenha visto o meu Pai fazer isso primeiro. Então, o que ele está fazendo é esclarecer.</div>
+                
+                <div class="text-block">A fonte de tudo o que Ele fala e faz. Agora sabemos que Ele é Deus. Ele é o Deus eterno.</div>
+                
+                <div class="text-block">Mas Ele escolheu viver com uma limitação. As limitações de um ser humano que foi submetido a Deus. E então Ele veio comissionado pelo pai.</div>
+                
+                <div class="text-block">mas agora também o filho do homem. E então Ele começou a demonstrar como o Pai é. O que é fascinante para mim é que o Pai</div>
+                
+                <div class="text-block">não poderia ser representado perfeitamente sem a demonstração de poder. E então, quando Ele nos diz, como Ele disse à igreja primitiva "permanecei em Jerusalém</div>
+                
+                <div class="text-block">até que do alto sejais revestido de poder" O que Ele faz é nos lembrar qual é a nossa comissão. E Ele disse isso no Evangelho de João.</div>
+                
+                <div class="text-block">Isso foi mais tarde em João, capítulo 20. Ele diz: Assim como o Pai me enviou, eu também os envio. Então, minha pergunta é: como o Pai enviou Jesus?</div>
+                
+                <div class="text-block">Ele O comissionou para revelar o Pai. Ele veio para revelar o Pai. Curiosamente, a Biblia diz que Jesus É a expressão exata da natureza do Pai. Hebreus capítulo 1, acho que é o versículo 1.</div>
+                
+                <div class="text-block">Jesus é a expressão exata. Em outras palavras. Digamos que se eu tivesse uma lâmpada e a luz viesse dessa lâmpada, Ele seria a luz que vem da lâmpada.</div>
+                
+                <div class="text-block">Ele seria a luminosidade, o raio de luz. E assim Ele é a representação exata e precisa do Pai. Agora, por que isso é necessário?</div>
+                
+                <div class="text-block">Porque, por mais valioso que o Antigo Testamento seja e importante que seja, ele não revelou o Pai. Eu não estou dizendo que você não pode encontrá-Lo lá, estou apenas dizendo</div>
+                
+                <div class="text-block">que não havia representação adequada do Pai no Antigo Testamento. Ele foi revelado de outras formas importantes. Ele foi revelado como o Criador.</div>
+                
+                <div class="text-block">Ele foi revelado como Juiz. Ele foi revelado como o Legislador. Ele foi revelado como todas essas outras coisas. Mas Ele não foi revelado como o Pai, não adequadamente.</div>
+                
+                <div class="text-block">Se estivesse sido, Jesus nunca teria recebido essa responsabilidade. Já teria sido algo concluído. Então, Ele recebeu a responsabilidade de revelar, de manifestar o Pai.</div>
+                
+                <div class="text-block">Então, tudo o que Ele faz, tudo o que Ele diz, é uma revelação do Pai. O ponto em que às vezes nós entramos em problemas porque as pessoas</div>
+                
+                <div class="text-block">interpretam errado esse papel de que Jesus veio para revelar o Pai. Então, meu ponto é que a Igreja, por séculos culpou Deus por crises, problemas, tragédias que acontecem na vida das pessoas.</div>
+                
+                <div class="text-block">Se um bebê morre. "É, bem, não sabemos." "Mas Deus opera de maneiras misteriosas". Então eles atribuem o que quer que aconteça no mundo a Deus porque Deus é todo poderoso.</div>
+                
+                <div class="text-block">E se Ele quisesse que fosse diferente, Ele teria escolhido fazer as coisas de forma diferente. É uma maneira errada de pensar. Esse é o ponto principal que estamos tentando chegar.</div>
+                
+                <div class="text-block">Essa é uma maneira errada de pensar, concluir que, porque algo aconteceu, Deus aprovou. Sabe, Deus diz que o desejo Dele é que ninguém pereça.</div>
+                
+                <div class="text-block">Deus quer que alguém pereça? Deus quer que alguém vá para o inferno? Não, Ele não quer! Já foi revelado. Essa não é a vontade Dele.</div>
+                
+                <div class="text-block">Mas isso acontece? Sim. Portanto, deve haver algo a mais agindo aqui. Está fazendo sentido? Há algo a mais agindo aqui.</div>
+                
+                <div class="text-block">Nós temos que nos ajustar, para que a nossa visão do mundo, vida e responsabilidade como cristãos, seja consistente com a natureza Dele de um pai perfeito.</div>
+                
+                <div class="text-block">As pessoas dizem , "bem, o furacão que aconteceu foi Deus destruindo a cidade porque era uma cidade com pessoas arrogantes e orgulhosas, etc., etc.."</div>
+                
+                <div class="text-block">Qual tempestade Jesus abençoou? Quando foi que Ele enfrentou uma tempestade com risco de vida e disse "Isso mesmo! Vem agora tempestade e vá até aquela cidade, destrua eles</div>
+                
+                <div class="text-block">E quando você os destruir, eles vão se humilhar, aprenderão a orar, e vão se arrepender". Você nunca vê Ele falando isso!</div>
+                
+                <div class="text-block">E mesmo assim, hoje a Igreja dá crédito a Ele por essas crises. Terrorismo? "Bem, merecemos isso, como nação estamos em pecado".</div>
+                
+                <div class="text-block">Bem, a última parte é verdade, há muitas coisas que merecemos. Mas como o Pai foi revelado? Esse é o ponto principal. Como Jesus era?</div>
+                
+                <div class="text-block">Como Ele lidou com doenças? Como Ele lidou com enfermidades? Como Ele lidou com o tormento demoníaco? Como Ele lidou com crises? Como Ele lidou com conflitos?</div>
+                
+                <div class="text-block">O que Jesus fez? Porque Jesus revelou o Pai e Ele é o único exemplo que nós seguimos. Sim, você pode encontrar nas Escrituras onde Deus deixou essa pessoa doente e essa pessoa morreu.</div>
+                
+                <div class="text-block">Mas você nunca vai encontrar isso na vida de Cristo. O Antigo Testamento nos foi dado para revelar a severidade do pecado, número um.</div>
+                
+                <div class="text-block">Número dois, que não há resposta ao nosso alcance. Número três, que Jesus é a única resposta. Então, o Antigo Testamento aponta para essa vinda, a única resposta possível.</div>
+                
+                <div class="text-block">Não podemos nos salvar da severidade do pecado. Nós não podemos nos salvar. Há um Salvador vindo e Ele mesmo é o único qualificado para nos comprar, por assim dizer.</div>
+                
+                <div class="text-block">Para morrer em nosso lugar, para que nós possamos receber vida em troca. Então, o Antigo Testamento estabelece essas coisas e elas são essenciais, elas são importantes.</div>
+                
+                <div class="text-block">Elas são a base sobre a qual o Novo Testamento foi construído. Mas quando o Novo Testamento chega, as coisas mudam. Dê uma olhada nessa passagem.</div>
+                
+                <div class="text-block">Esse será um bom exemplo de versículo para olharmos. Está em Lucas 16 e é um daqueles versículos Quase me deu uma chicotada espiritual quando eu li pela primeira vez.</div>
+                
+                <div class="text-block">É uma declaração tão profunda. Lucas, capítulo 16. Vamos ler apenas um versículo por uma questão de tempo, e farei muitas referências esta noite.</div>
+                
+                <div class="text-block">E se você quiser estudá-los por conta própria, é claro, eu encorajo você a fazer isso. Lucas 16, versículo 16, A Lei e os Profetas.</div>
+                
+                <div class="text-block">O que é isso? O Antigo Testamento. "A Lei e os Profetas vigoraram até João; desde este tempo, vem sendo anunciado o evangelho do reino de Deus</div>
+                
+                <div class="text-block">e todo man se esforça por entrar nele." É uma declaração impressionante. "A Lei e os Profetas vigoraram até João.</div>
+                
+                <div class="text-block">Isso não quer dizer que eles não são mais valiosos. Sabemos disso apenas por nossa própria experiência. Mas também sabemos que, pela história das Escrituras, conhecemos a igreja primitiva.</div>
+                
+                <div class="text-block">A única Bíblia que eles tinham era o Antigo Testamento. Eles tinham que olhar as escrituras do Antigo Testamento profeticamente, para ver como isso afetaria seu tempo presente.</div>
+                
+                <div class="text-block">Eles puderam ver Jesus no Antigo Testamento. Eles foram capazes de pegar as passagens proféticas sobre a vinda do Messias, o Cordeiro de Deus, o que Ele realizaria.</div>
+                
+                <div class="text-block">E esse foi o texto deles. E sabemos que isso não significa que o Antigo Testamento seja inútil mas é importante para nós descobrirmos o que ele está dizendo.</div>
+                
+                <div class="text-block">A lei e os profetas, como a atual Palavra de Deus foi até João. Desde esse tempo, a mensagem mudou. Observe que não diz a mensagem da salvação.</div>
+                
+                <div class="text-block">A mensagem do Reino é maior do que a mensagem da salvação. A mensagem de salvação faz parte da mensagem do Reino.</div>
+                
+                <div class="text-block">Elas não são contrárias, não estão em conflito. É que quando estamos falando sobre o domínio de Deus, Ele tem um plano</div>
+                
+                <div class="text-block">para tudo o que Ele criou e sob esse guarda-chuva chamado de Seu plano Há uma expressão chamada salvação que vem para cair sobre a humanidade .</div>
+                
+                <div class="text-block">Mas a mensagem é muito maior porque tem a ver com o Seu governo, não apenas Seu direito de governar, mas Sua graça, Sua capacidade, Sua percepção</div>
+                
+                <div class="text-block">Todas essas coisas que lhe permitem governar como o Pai benevolente e gracioso. Então, Jesus diz aqui que a Lei e os profetas vigoraram até aquele tempo.</div>
+                
+                <div class="text-block">Desde aquele tempo, houve uma mudança de mensagem. Todo o foco é diferente. Desde esse tempo , o Reino de Deus tem sido anunciado o reino do domínio de Deus.</div>
+                
+                <div class="text-block">O reino do Seu domínio tem sido a mensagem. E então Ele segue com uma frase interessante. Ele diz que todo homem se esforça por entrar nele.</div>
+                
+                <div class="text-block">Agora, pense comigo sobre isso. Quando essa mensagem é proclamada, todos ficam famintos por ela. Eu não estou pregando universalismo. Não acredito que todo mundo acabe indo pro céu. Eu não acredito nisso. Eu acho que isso é mentira.</div>
+                
+                <div class="text-block">Isso cega a espada do Evangelho. Mas eu também gosto da ideia de que Deus planeja uma colheita enorme. Não é apenas uma representação simbólica da humanidade.</div>
+                
+                <div class="text-block">Então, nós temos essa declaração. Desde aquele tempo, o Reino de Deus tem sido anunciado. A mensagem é o domínio de Deus no tempo presente, no aqui e agora, ao seu alcance.</div>
+                
+                <div class="text-block">Essa é a mensagem agora. E todo mundo está ficando faminto, porque todo mundo está focado nisso. Então, a minha conclusão desse versículo, pelo menos uma delas, é uma pergunta.</div>
+                
+                <div class="text-block">É possível que o tamanho da colheita seja determinado pela natureza da mensagem? É possível que o tamanho da colheita seja determinado pela natureza da mensagem?</div>
+                
+                <div class="text-block">Eu quero lembrá-los que, nós vamos ler essa passagem daqui a pouco. Quando Jesus disse a Pedro para lançar a rede uma das vezes</div>
+                
+                <div class="text-block">Eu acredito, então as redes estavam se rasgando E Jesus lhe deu a experiência de uma colheita Tão grande de peixes a ponto de afundar dois barcos.</div>
+                
+                <div class="text-block">Se você ler a história e Jesus diz: De agora em diante, você será pescador de homens. Então, qual é a ideia de colheita na mente dele?</div>
+                
+                <div class="text-block">É de um número gigantesco de peixes, que vão afundar os barcos. Precisamos de mais barcos, mais igrejas. Precisamos de mais pessoas, prontas para discipular.</div>
+                
+                <div class="text-block">Precisamos de mais mãos no convés. Porque o que Deus está planejando fazer é tão grande que não estamos preparados. E digamos que essa foi a imagem profética, o exemplo que Jesus</div>
+                
+                <div class="text-block">colocou na mente de Pedro a respeito do que Deus pretendia fazer. Eu acho isso simplesmente incrível. Então, aqui nós temos essa descrição do coração do Pai pelas pessoas</div>
+                
+                <div class="text-block">E Jesus veio para manifestar, para revelar isso. Aqui está uma linha de pensamento interessante. Está em Hebreus 1. Diz que Jesus é a exata expressão da Sua natureza.</div>
+                
+                <div class="text-block">Mas quando Jesus foi estar com o Pai, Ele disse: Eu lhe enviarei outro Consolador. E há algumas palavras que poderiam ter sido usadas aqui</div>
+                
+                <div class="text-block">mas a palavra que Ele usou significa, eu lhe enviarei outro que é exatamente o mesmo. Então, por exemplo essas cadeiras em que você estão sentados, essa é exatamente como aquela.</div>
+                
+                <div class="text-block">É o mesmo tamanho, mesma cor, mesmo tecido. Tudo é o mesmo. Mas há outras cadeiras nesta sala que não são as mesmas.</div>
+                
+                <div class="text-block">Há uma palavra que eu poderia usar. Eu posso dizer, há uma cadeira, e atrás da bateria há outra cadeira. Mas elas não são exatamente as mesmas. Mas ambas funcionam como cadeiras.</div>
+                
+                <div class="text-block">Você entendeu o que estou tentando dizer? Então, quando Jesus disse, eu estou enviando outro Consolador Ele não estava dizendo um que fosse semelhante.</div>
+                
+                <div class="text-block">Um que tem uma função semelhante, um que é semelhante na aparência, Ele disse Estou enviando um que é exatamente o mesmo.</div>
+                
+                <div class="text-block">Então imagine isso. Aqui está o Pai. Ele envia seu filho. Jesus vem, e Ele com precisão, revela o Pai. E então Jesus vai se sentar à direita e Ele envia o Espírito Santo</div>
+                
+                <div class="text-block">que com precisão, representa Jesus. Eles queriam ter certeza de que entenderíamos, que nós entenderíamos. Então, quando Jesus viu a tempestade que estava prestes a destruir</div>
+                
+                <div class="text-block">a cidade ou destruir Ele e os discípulos, Ele acalmou a tempestade. Por quê? Porque é isso que os pais fazem. Não se trata de, Deus ainda é o Juiz, Ele é o leão da tribo de Judá.</div>
+                
+                <div class="text-block">Eu entendo isso, eu nunca vou tentar diminuir isso. Mas o ponto que temos que ver é que, o que Jesus fez, Ele fez como um pai.</div>
+                
+                <div class="text-block">A mulher apanhada em adultério, jogada aos pés de Jesus. Todo mundo está querendo apedrejá-la. Todo mundo está querendo matá-la, julgá-la por causa de seu pecado.</div>
+                
+                <div class="text-block">O que Jesus faz? Ele se ajoelha. Ele escreve na areia Não sabemos o que Ele escreveu, mas criou uma atmosfera de graça de forma que todos que queriam matá-la fugiram.</div>
+                
+                <div class="text-block">Então Ele vira para a mulher e diz: "Onde estão teus acusadores? Ela diz: "Não há nenhum. Ele diz: "Isso mesmo"</div>
+                
+                <div class="text-block">Ele diz: "Vai e peques mais" Aqui está o que eu quero que você veja. Aqui está Jesus com uma mulher.</div>
+                
+                <div class="text-block">Muitas vezes, há uma multidão distante Eles não querem se aproximar. E, Ele tem esse diálogo dizendo: "onde estão seus acusadores?"</div>
+                
+                <div class="text-block">Ela diz que não há nenhum, e Ele diz, eu também não te acusarei. O que é isso? Este é um momento pai e filha.</div>
+                
+                <div class="text-block">É assim que o Pai é. Isso é o que qualquer pai decente aqui faria se sua filha estivesse em apuros, faríamos qualquer coisa</div>
+                
+                <div class="text-block">para comunicar misericórdia, comunicar amor e pertencimento Ainda que eles se sintam desqualificados. Isso é o que Jesus veio representar.</div>
+                
+                <div class="text-block">Então, quando falamos sobre ministério, falamos sobre a vida. Sabe, há muitas pessoas que querem representar, Elias ou Ezequiel ou representar, sabe, esses grandes heróis da fé.</div>
+                
+                <div class="text-block">E Jesus os honrou poderosamente. Ele chamou João Batista, que veio no espírito e poder de Elias. Ele o chamou de o maior dos profetas do Antigo Testamento.</div>
+                
+                <div class="text-block">Mas Jesus não copiou nenhum deles. Não porque eles estavam errados, mas porque eles foram o trampolim para a revelação final de quem era o Pai.</div>
+                
+                <div class="text-block">Isso está fazendo sentido? Então Jesus veio para revelar o Pai. Esse é o ponto principal. Ele veio, Ele veio porque aqui estava algo que ninguém tinha visto antes.</div>
+                
+                <div class="text-block">Todos os líderes religiosos esperavam que a mulher fosse julgada e morta. Por quê? Porque era a exigência do sistema quel eles faziam parte.</div>
+                
+                <div class="text-block">Jesus veio para virar a página para um novo capítulo. Ele diz olha a temporada para isso acabou. A Lei e os Profetas vigoraram até João.</div>
+                
+                <div class="text-block">Isso teria funcionado no ano passado, mas não está funcionando este ano. Por quê? Porque há uma mensagem diferente agora. Há um novo xerife na cidade.</div>
+                
+                <div class="text-block">Jesus veio para revelar o pai. E Ele veio para revelar bondade. Ele veio para revelar misericórdia. Ele veio para revelar respostas para cada problema.</div>
+                
+                <div class="text-block">Isso me fascina. Jesus. Jesus curou todos que vieram até Ele e Ele curou todos que o Pai o enviou. Agora, isso não significa que Ele curou todos os doentes porque Ele não curou.</div>
+                
+                <div class="text-block">O coxo em Atos capítulo 3. Pedro passa, o cara pede esmola e Pedro diz eu não possuo prata nem ouro. Mas o que eu tenho eu te dou uma, e ele se levanta e anda milagrosamente.</div>
+                
+                <div class="text-block">Aquele cara estava sentado ali há anos, o que significa que ele estava lá durante o tempo em que Jesus esteve lá.</div>
+                
+                <div class="text-block">Então Jesus não curou a todos, mas Jesus curou a todos a quem o Pai o direcionou, ponto número um.</div>
+                
+                <div class="text-block">Mas o número dois é a parte fascinante. Ele curou todos que vieram até Ele, mesmo aqueles que não eram qualificados.</div>
+                
+                <div class="text-block">Eu quero lembrá-los, Jesus só deveria ministrar aos judeus porque essa era a missão cumprir as Escrituras, pregar para os judeus, e com a rejeição deles</div>
+                
+                <div class="text-block">o Evangelho seria pregado ao resto do mundo, ao mundo gentio. Então, a mulher siro-fenícia vem e diz: "Minha filha está muito doente</div>
+                
+                <div class="text-block">Ela está muito atormentada. Você poderia libertá-la por favor?" E Ele diz eu não posso dar o pão das crianças para cães.</div>
+                
+                <div class="text-block">Vamos lá, há igrejas que acabaram por muito menos do que isso. Não posso dar o pão das crianças para cães é algo que teria sido tão ofensivo para tantos.</div>
+                
+                <div class="text-block">Mas ela estava com tanta fome que ela não podia se ofender. E às vezes a nossa facilidade em nos ofendermos apenas revela a</div>
+                
+                <div class="text-block">nossa falta de fome pelo que está disponível nessa situação. Ela não podia se ofender porque ela estava completamente desesperada por conta da sua filha.</div>
+                
+                <div class="text-block">E quando Jesus viu a fé que ela tinha em seus olhos, Ele ficou comovido. Um bom estudo para você fazer em algum momento é descobrir quantas vezes Jesus ficou impressionado.</div>
+                
+                <div class="text-block">O centurião. Ele diz, uau eu nunca vi uma fé como essa em todo o Israel. Eu não como você se sente, mas isso mexe um pouco comigo.</div>
+                
+                <div class="text-block">Quando você consegue impressionar Deus, quando você consegue fazer algo e Deus diz: "uau, isso é incrível." É isso que é impressionante.</div>
+                
+                <div class="text-block">A mulher que derrama como uma oferta sobre Ele o perfume que valia tanto. Isso é incrível. Ele disse que isso será contado para sempre.</div>
+                
+                <div class="text-block">Segundo maior presente da Bíblia. O maior foi as moedas da viúva. Era tudo o que ela tinha. Essas são histórias que serão contadas e conversadas por toda a eternidade.</div>
+                
+                <div class="text-block">Nós estaremos olhando para a mulher que derramou a fragrância, a viúva que deu as moedas. Nós estaremos olhando essas pessoas e querendo revisar o caso delas porque fomos muito impactados.</div>
+                
+                <div class="text-block">Por quê? Porque Deus ficou impressionado. Deus ficou impressionado. Ele é impressionável, Ele não é um robô. Ele não é esse legislador cósmico.</div>
+                
+                <div class="text-block">Ele é um pai. Ele é um pai que adora revelar o Seu propósito e os planos que Ele disponibilizou para os seus filhos.</div>
+                
+                <div class="text-block">Ele é o Pai. E ter isso enraizado em nós, nos ajuda a ver os problemas do mundo de uma forma diferente.</div>
+                
+                <div class="text-block">Então Jesus olha para essa mulher com a filha, mulher siro-fenícia que está com a filha em apuros, que está atormentada.</div>
+                
+                <div class="text-block">E Ele está planejando, eu não vou curá-la! Por quê? Porque o Pai contou para ele. Lembre-se? Ele só pode fazer o que o Pai disse.</div>
+                
+                <div class="text-block">Ele só pode fazer o que Ele vê o Pai fazer. Então, a última vez que Ele ouviu, Ele tinha uma missão. Para fazer o quê? Ministrar aos judeus.</div>
+                
+                <div class="text-block">Ele até disse a seus discípulos: "Não ministrem aos gentios, não é para agora". Tudo bem? Então Ele entra nesse momento, a mulher está falando com Ele.</div>
+                
+                <div class="text-block">Ele está operando conforme o Pai lhe disse. Não ministre aos gentios. E então Ele olha nos olhos dela e vê fé.</div>
+                
+                <div class="text-block">E Ele sabe que ela só conseguiria essa fé vinda do Pai. Essa é a evidência do que o Pai está fazendo.</div>
+                
+                <div class="text-block">Isso é impressionante para mim. Ele está tão comovido com isso. Ele coloca um obstáculo diante dela. "Não posso dar aos cachorros o que é para os filhos."</div>
+                
+                <div class="text-block">Ela supera o obstáculo. Ele fica surpreso com isso, e Ele percebe que isso só seria possível se o Pai tivesse dado a ela uma graça para esse momento, como ela fez.</div>
+                
+                <div class="text-block">Ela superou essa ofensa e Ele percebeu o que o Pai estava fazendo, e Ele ministra sobre ela e a cura.</div>
+                
+                <div class="text-block">Isso é impressionante porque essa é a ambição que temos. Como isso me ajuda? Se o meu entendimento dessa passagem estiver correto isso me diz que Jesus não sabia o que Ele faria sobre aquela mulher.</div>
+                
+                <div class="text-block">Ela superou essa ofensa e Ele percebeu o que o Pai estava fazendo, e Ele ministra sobre ela e a cura.</div>
+                
+                <div class="text-block">Isso é impressionante porque essa é a ambição que temos. Como isso me ajuda? Se o meu entendimento dessa passagem estiver correto isso me diz que Jesus não sabia o que Ele faria sobre aquela mulher.</div>
+                
+                <div class="text-block">Eu acredito que às vezes o Pai mostrava para Ele, aonde Ele iria, o que Ele faria. Mas isso também me ajuda. Se Ele não soubesse naquele momento até Ele ver a fé nos olhos dela</div>
+                
+                <div class="text-block">que Ele poderia reconhecer o que o Pai estava fazendo ao ver o que estava acontecendo em outra pessoa. Porque eu já vi isso acontecer.</div>
+                
+                <div class="text-block">Eu já tive essa experiência em que eu descobri com a pessoa para quem eu estava ministrando o quanto Deus estava naquele momento.</div>
+                
+                <div class="text-block">E, por isso, aprender a reconhecer essas coisas é uma grande ajuda. Então Jesus veio revelar o Pai. A maneira como Ele curou as pessoas</div>
+                
+                <div class="text-block">Ele nunca disse, o cego Bartimeu queria enxergar, certo? Ele nunca disse, "poxa ele deveria ter vindo aqui ontem, porque tinha uma unção para curar cegueira</div>
+                
+                <div class="text-block">Sabe, Ele simplesmente não fez isso. Ele não tinha esse espaço de tempo que as vezes nós trabalhamos sob, por exemplo.</div>
+                
+                <div class="text-block">Oh, foi tão poderoso na semana passada, sinto muito, mas hoje não está tão forte. Nós operamos de forma diferente dEle, mas estamos</div>
+                
+                <div-block>tentando crescer para que possamos representá-Lo bem. Mas Jesus, Jesus simplesmente curou todos que vieram até Ele. Você sabe, outra coisa que é fascinante para mim?</div>
+                
+                <div class="text-block">Jesus curou pessoas que tinham pouquíssima fé. Por exemplo, você se lembra em Marcos 9, há um pai que quer que o seu filho seja liberto.</div>
+                
+                <div class="text-block">O demônio o joga no fogo, tenta matá-lo. E é simplesmente uma cena muito horrível de tormento sobre esta criança O pai vem a Jesus e diz: se tu podes, nos ajudaria? Você poderia libertar o meu filho?</div>
+                
+                <div class="text-block">Tudo bem. Agora, qual é o tamanho da fé de alguém que faz uma oração que diz: "Deus, se você puder."</div>
+                
+                <div class="text-block">Isso dificilmente move a escala Richter. Isso quase não move a agulha do mostrador. Esse é um nível quase imperceptível de fé.</div>
+                
+                <div class="text-block">Mas ele diz a Jesus, se você puder e Jesus vira o jogo . E diz: "Se você pode acreditar, então todas as coisas são possíveis.</div>
+                
+                <div class="text-block">E é aqui que o homem diz que aquela frase famosa: "eu acredito, me ajuda na minha falta de fé". Provavelmente a maioria de nós já citou essa frase várias vezes.</div>
+                
+                <div class="text-block">"Eu acredito, mas me ajuda na minha falta de fé. Jesus traz a cura. O que eu quero te dizer é que um pai deve agir dessa forma:</div>
+                
+                <div class="text-block">Ele não pune o filho porque ele é fraco em certas áreas. Ele não vira e fala: "como assim você acredita, mas você não tem fé?"</div>
+                
+                <div class="text-block">"Você não é digno de receber esse milagre." A forma como muitos pais e mães agem em seus lares. Essa seria a forma como nosso Pai Celestial teria reagido.</div>
+                
+                <div class="text-block">Mas Ele não é assim. Ele é um pai perfeito. Perfeito em misericórdia. Isso não significa que não haja disciplina, porque isso contradizeria as Escrituras.</div>
+                
+                <div class="text-block">Isso não significa que não hajam parâmetros, que não hajam consequências. Na verdade, no papel que você recebeu, há uma seção inteira no verso que foi sabiamente chamada de:</div>
+                
+                <div class="text-block">"Não interprete errado". Sabe, não estamos dizendo isso. Então você pode ler isso por conta própria, mas é uma lista brilhante para nos ajudar.</div>
+                
+                <div class="text-block">Então, aqui temos Jesus respondendo a um pai. Ele não o pune por sua pequena fé. Em vez disso, Ele dá o milagre.</div>
+                
+                <div class="text-block">Qual é o ponto? Jesus repreendia a incredulidade e falava com as pessoas sobre ter pouca fé. Mas Ele jamais reteria um milagre por causa disso.</div>
+                
+                <div class="text-block">Nunca, nenhuma única vez. Há muitos níveis de fé. Há o "se podes" Há a passagem que diz: "se você quiser, se quiseres, podes me tornar limpo".</div>
+                
+                <div class="text-block">Era um leproso que estava fazendo aquela oração. Havia um que disse: "Toque, toque em mim. Se Ele impor as mãos sobre mim, eu estarei curado".</div>
+                
+                <div class="text-block">esta é uma aula de 30:22 minutos, Está faltando mais 34 minutos para concluir</div>
+            </div>
+
+            <div class="lesson-footer">
+                <div class="duration">
+                    <i class="fas fa-clock"></i>
+                    <span>Duração da aula: 30:22 minutos</span>
+                </div>
+                <div>
+                    <button class="btn btn-accent" id="scrollTopBtn">
+                        <i class="fas fa-arrow-up"></i> Voltar ao Topo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Processamento de Aulas -->
+        <div class="processing-section">
+            <div class="processing-header">
+                <i class="fas fa-cogs"></i>
+                <h3>Processando as Aulas</h3>
+            </div>
+            <div class="processing-content">
+                <div class="processing-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timeDisplay">18:30</span>
+                </div>
+                <p class="processing-message">
+                    As aulas estão sendo processadas e organizadas. Volte aqui às <strong>18:30hs</strong> para visualizar o conteúdo atualizado. 
+                    O sistema está organizando automaticamente todo o material para facilitar seu estudo.
+                </p>
+                
+               
+                
+                <button class="btn btn-primary" id="refreshBtn" style="margin-top: 20px;">
+                    <i class="fas fa-sync-alt"></i> Atualizar Lista de Aulas
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para impressão/PDF -->
+    <div class="modal" id="printModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Exportar Aula</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <p style="margin-bottom: 20px; color: var(--text-light); font-size: 13px;">
+                Escolha uma opção para exportar o conteúdo da aula. O material será organizado automaticamente para impressão ou download.
+            </p>
+            
+            <div class="print-options">
+                <div class="print-option" id="directPrint">
+                    <i class="fas fa-print"></i>
+                    <h4>Imprimir Direto</h4>
+                    <p>Imprima a aula diretamente na sua impressora configurada</p>
+                </div>
+                
+                <div class="print-option" id="savePDF">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>Salvar como PDF</h4>
+                    <p>Baixe um arquivo PDF organizado da aula completa</p>
+                </div>
+                
+                <div class="print-option" id="previewPrint">
+                    <i class="fas fa-eye"></i>
+                    <h4>Pré-visualizar</h4>
+                    <p>Veja como ficará organizado antes de imprimir</p>
+                </div>
+                
+                <div class="print-option" id="customizePrint">
+                    <i class="fas fa-cog"></i>
+                    <h4>Personalizar</h4>
+                    <p>Escolha o que incluir e o layout da exportação</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border);">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Opções de Formatação</h4>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;">
+                        <input type="checkbox" id="includeMeta" checked> Incluir metadados da aula
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;">
+                        <input type="checkbox" id="includeFooter" checked> Incluir rodapé com duração
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px; font-size: 13px;">
+                        <input type="checkbox" id="compactMode"> Modo compacto (economia de papel)
+                    </label>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px;">
+                <button class="btn" id="cancelPrint" style="background-color: #e0e0e0;">Cancelar</button>
+                <button class="btn btn-primary" id="confirmPrint">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-book-open"></i>
+                    <div>
+                        <h3 style="font-size: 18px;">Organizador de Aulas</h3>
+                        <p class="footer-info">Sistema de organização e exportação de conteúdo para estudos e aulas.</p>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-size: 13px; margin-bottom: 5px;">Desenvolvido para otimizar o aprendizado</p>
+                    <p style="font-size: 12px; color: #bdc3c7;">Funcionalidades: Impressão, PDF, Organização Automática</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Organizador de Aulas. Todos os direitos reservados. Carlos Joaquim| Conteúdo: Semana 16 - Deus é Bom por Bill Johnson
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos do DOM
+        const printBtn = document.getElementById('printBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const printModal = document.getElementById('printModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelPrint = document.getElementById('cancelPrint');
+        const confirmPrint = document.getElementById('confirmPrint');
+        const directPrint = document.getElementById('directPrint');
+        const savePDF = document.getElementById('savePDF');
+        const previewPrint = document.getElementById('previewPrint');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        
+        // Variáveis de controle
+        let selectedOption = 'directPrint';
+        
+        // Abrir modal de impressão
+        printBtn.addEventListener('click', () => {
+            printModal.style.display = 'flex';
+        });
+        
+        // Botão de download PDF (ação direta)
+        downloadBtn.addEventListener('click', () => {
+            generatePDF('download');
+        });
+        
+        // Fechar modal
+        closeModal.addEventListener('click', () => {
+            printModal.style.display = 'none';
+        });
+        
+        cancelPrint.addEventListener('click', () => {
+            printModal.style.display = 'none';
+        });
+        
+        // Selecionar opção de impressão
+        directPrint.addEventListener('click', () => {
+            selectOption('directPrint');
+        });
+        
+        savePDF.addEventListener('click', () => {
+            selectOption('savePDF');
+        });
+        
+        previewPrint.addEventListener('click', () => {
+            selectOption('previewPrint');
+        });
+        
+        function selectOption(option) {
+            // Remover seleção anterior
+            document.querySelectorAll('.print-option').forEach(el => {
+                el.style.borderColor = 'transparent';
+                el.style.backgroundColor = '#f8f9fa';
+            });
+            
+            // Adicionar seleção atual
+            document.getElementById(option).style.borderColor = 'var(--secondary)';
+            document.getElementById(option).style.backgroundColor = '#e3f2fd';
+            
+            selectedOption = option;
+        }
+        
+        // Confirmar ação de impressão/PDF
+        confirmPrint.addEventListener('click', () => {
+            printModal.style.display = 'none';
+            
+            switch(selectedOption) {
+                case 'directPrint':
+                    generatePDF('print');
+                    break;
+                case 'savePDF':
+                    generatePDF('download');
+                    break;
+                case 'previewPrint':
+                    generatePDF('open');
+                    break;
+                default:
+                    generatePDF('download');
+            }
+        });
+        
+        // Função para gerar PDF
+        function generatePDF(action = 'download') {
+            // Elemento a ser convertido para PDF
+            const element = document.getElementById('lessonContent');
+            
+            // Configurações do PDF
+            const opt = {
+                margin: [15, 15, 15, 15],
+                filename: 'Aula_Semana16_DeusEBom_Completa.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                },
+                pagebreak: { mode: 'avoid-all' }
+            };
+            
+            // Ações diferentes baseadas no parâmetro
+            if (action === 'download') {
+                html2pdf().set(opt).from(element).save();
+                showNotification('PDF está sendo baixado...', 'success');
+            } 
+            else if (action === 'print') {
+                html2pdf().set(opt).from(element).toPdf().get('pdf').then(function(pdf) {
+                    window.open(pdf.output('bloburl'), '_blank');
+                });
+                showNotification('Preparando para impressão...', 'info');
+            }
+            else if (action === 'open') {
+                html2pdf().set(opt).from(element).toPdf().get('pdf').then(function(pdf) {
+                    window.open(pdf.output('bloburl'), '_blank');
+                });
+                showNotification('Abrindo pré-visualização...', 'info');
+            }
+        }
+        
+        // Botão para voltar ao topo
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Botão de atualizar
+        refreshBtn.addEventListener('click', () => {
+            showNotification('Lista de aulas atualizada!', 'success');
+            
+            // Simular atualização dos status
+            setTimeout(() => {
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                
+                if (hours >= 18 && minutes >= 30) {
+                    document.querySelectorAll('.status-pending').forEach(status => {
+                        status.innerHTML = '<i class="fas fa-check-circle"></i><span>Pronto</span>';
+                        status.classList.remove('status-pending');
+                        status.classList.add('status-ready');
+                    });
+                    showNotification('Todas as aulas estão disponíveis agora!', 'success');
+                }
+            }, 1000);
+        });
+        
+        // Simular contador para a seção de processamento
+        function updateTimeDisplay() {
+            const now = new Date();
+            const timeDisplay = document.getElementById('timeDisplay');
+            
+            // Mostrar hora atual formatada
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            
+            timeDisplay.textContent = `${hours}:${minutes}`;
+            
+            // Verificar se já são 18:30
+            if (hours === '18' && minutes === '30') {
+                // Atualizar status das aulas pendentes
+                document.querySelectorAll('.status-pending').forEach(status => {
+                    status.innerHTML = '<i class="fas fa-check-circle"></i><span>Pronto</span>';
+                    status.classList.remove('status-pending');
+                    status.classList.add('status-ready');
+                });
+                
+                // Mostrar notificação
+                showNotification('Aulas processadas e disponíveis!', 'success');
+            }
+        }
+        
+        // Atualizar o relógio a cada minuto
+        updateTimeDisplay();
+        setInterval(updateTimeDisplay, 60000);
+        
+        // Função para mostrar notificações
+        function showNotification(message, type) {
+            // Remover notificação anterior se existir
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Criar nova notificação
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Estilos da notificação
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: ${type === 'success' ? '#27ae60' : '#3498db'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            
+            // Adicionar ao corpo do documento
+            document.body.appendChild(notification);
+            
+            // Remover após 5 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // Adicionar estilos de animação para notificações
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Selecionar primeira opção por padrão
+        selectOption('directPrint');
+    </script>
+</body>
+</html>
