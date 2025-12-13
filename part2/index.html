@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Aulas | Semana 16 - Deus é Bom (Parte 2)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --text: #333;
+            --text-light: #7f8c8d;
+            --border: #bdc3c7;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 14px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: var(--secondary);
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Botões principais */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Conteúdo principal */
+        main {
+            padding: 30px 0;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title h2 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* Cartão de informação da aula */
+        .lesson-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-light);
+            background-color: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .meta-item i {
+            color: var(--secondary);
+        }
+
+        .lesson-content {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .text-block {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .text-block:last-child {
+            border-bottom: none;
+        }
+
+        /* Seção de Imagens */
+        .images-section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        /* Lista de Imagens em Vertical */
+        .images-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .image-item {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        .image-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .image-container {
+            width: 100%;
+            padding: 15px;
+            background: #f8f9fa;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .image-info {
+            padding: 12px 15px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .image-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .image-name i {
+            color: var(--secondary);
+        }
+
+        .image-number {
+            font-size: 11px;
+            color: var(--text-light);
+            background: #f8f9fa;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+
+        .lesson-footer {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* Seção de processamento */
+        .processing-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--warning);
+        }
+
+        .processing-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .processing-header i {
+            font-size: 28px;
+            color: var(--warning);
+        }
+
+        .processing-header h3 {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .processing-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #fef9e7;
+            border-radius: var(--radius);
+        }
+
+        .processing-timer {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--warning);
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .processing-message {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 13px;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-list {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .lesson-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: white;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            border-left: 3px solid var(--secondary);
+            transition: transform 0.2s ease;
+        }
+
+        .lesson-item:hover {
+            transform: translateX(5px);
+        }
+
+        .lesson-item-time {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .lesson-item-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pending {
+            color: var(--warning);
+        }
+
+        .status-ready {
+            color: var(--success);
+        }
+
+        /* Modal para impressão */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .print-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .print-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .print-option:hover {
+            background-color: #e9ecef;
+            border-color: var(--secondary);
+        }
+
+        .print-option i {
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .print-option h4 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .print-option p {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+
+        .footer-info {
+            font-size: 12px;
+            color: #bdc3c7;
+            max-width: 300px;
+        }
+
+        .copyright {
+            text-align: center;
+            width: 100%;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        /* Mensagem Final */
+        .final-message {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            border-left: 5px solid var(--success);
+        }
+
+        .final-message h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .final-message p {
+            color: var(--text);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 14px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .lesson-header {
+                flex-direction: column;
+            }
+            
+            .lesson-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .print-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>Organizador de <span>Aulas</span></h1>
+                </div>
+                <div class="header-controls">
+                    <button class="btn btn-primary" id="printBtn">
+                        <i class="fas fa-print"></i> Imprimir/PDF
+                    </button>
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <i class="fas fa-download"></i> Baixar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <div class="page-title">
+            <h2>Conteúdo Completo da Aula - Parte 2</h2>
+            <p>Semana 16 | Primeiro Ano | A25 | Semestre Dois</p>
+        </div>
+
+        <!-- Cartão da Aula -->
+        <div class="lesson-card" id="lessonContent">
+            <div class="lesson-header">
+                <div>
+                    <h2 style="color: var(--primary); margin-bottom: 5px;">Deus é Bom - Continuação</h2>
+                    <p style="color: var(--text-light); font-size: 13px;">Por Bill Johnson | Atribuição</p>
+                </div>
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Semana 16</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Primeiro Ano</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-hashtag"></i>
+                        <span>A25</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-book"></i>
+                        <span>Semestre Dois</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-content">
+                <div class="text-block">Tem outro. Há cinco níveis que eu vou lhes mostrar. Tem o quarto. O quarto é um pouco mais alto, que seria "Deixe-me tocá-Lo".</div>
+                
+                <div class="text-block">Acho que foi necessário um maior nível de fé para a mulher tocar a borda do seu manto do que estar na fila de oração em que Jesus iria impor Suas as mãos.</div>
+                
+                <div class="text-block">Mas o maior nível de fé que vemos nas Escrituras, é onde o homem diz: "Basta dizer uma palavra". Você não precisa ir à minha casa. Não sou digno de você vir à minha casa. Basta dizer uma palavra.</div>
+                
+                <div class="text-block">E embora Jesus pudesse ter operado no quinto nível o tempo todo Ele operou de acordo com o que o Pai estava fazendo.</div>
+                
+                <div class="text-block">E o Pai operou de acordo com a forma como as pessoas eram capazes de responder responsavelmente. Isso faz sentido?</div>
+                
+                <div class="text-block">Meu Deus do céu, Ele tem a habilidade de simplesmente dizer. Ele poderia apenas dizer "Sejam curados" sobre todo o planeta e todos seriam curados.</div>
+                
+                <div class="text-block">Mas a questão aqui não é o que Ele é capaz de fazer. Mas o que Ele fez, foi criar um sistema de ações e consequências</div>
+                
+                <div class="text-block">onde nós colaboramos com Ele para ver o Seu propósito ser realizado na Terra. Então Ele uniu você e eu para sermos a representação do Seu coração</div>
+                
+                <div class="text-block">para sermos pessoas que ajudam a administrar, exibir ou realizar Seus propósitos na terra. Nós entedemos o Seu coração e então começamos a exercer.</div>
+                
+                <div class="text-block">Ok. Então, é a vontade do Pai que essa pessoa seja curada, é a vontade do Pai que essa pessoa seja encorajada ou liberta ou o que quer que seja. O objetivo é representar bem o Pai.</div>
+                
+                <div class="text-block">Jesus veio para revelar o Pai. Quero que você veja a passagem que eu citei há um minuto atrás em João capítulo 20</div>
+                
+                <div class="text-block">porque eu quero que você veja esta seção por si mesmo. João, capítulo 20. Essa é uma passagem que mencionei há um minuto.</div>
+                
+                <div class="text-block">Diz, "como o Pai me enviou", mas eu quero que você veja por conta própria. Em sua própria Bíblia. Vamos começar com o versículo 19. O contexto é lindo.</div>
+                
+                <div class="text-block">Ele diz... Como estamos está o horário? Nós temos todo o de tempo do mundo. Tudo bem. Você se lembra no versículo 14?</div>
+                
+                <div class="text-block">Desculpem, no versículo 11. "Maria porém ficou a entrada so sepulcro, chorando." Verso 12, "dois anjos estam sentados Um a cabeçeira . O outro aos pés.</div>
+                
+                <div class="text-block">Onde estivera o corpo de Jesus." Você se lembra da Arca da Aliança no Antigo Testamento? Você se lembra daquela imagem?</div>
+                
+                <div class="text-block">Então Jesus é colocado em uma mesa, digamos assim, em uma mesa de pedra onde seu corpo está. Ele está enrolado em roupas.</div>
+                
+                <div class="text-block">E quando Maria coloca a cabeça para ver onde está Jesus o Messias, ela vê dois anjos, um onde estaria a cabeça e outro aos pés.</div>
+                
+                <div class="text-block">E aqui está esta imagem profética cumprindo o que o Antigo Testamento havia profetizado sobre a hoste angélica estar cobrindo e protegendo esse reino de misericórdia o qual Deus estaria expondo para nós na Terra.</div>
+                
+                <div class="text-block">E esse reino foi desbloqueado em plena força na ressurreição de Jesus. Seu ministério na Terra foi uma antecipação do que se espalharia</div>
+                
+                <div class="text-block">e se expandiria como fogo por todo o planeta. Então, aqui está esse encontro poderoso. Então, chegamos ao versículo 14 que diz "tendo dito isto, voltou-se</div>
+                
+                <div class="text-block">para trás e viu Jesus em pé, mas não reconheceu que era Jesus Perguntou-lhe Jesus: Mulher, por que choras? A quem procuras? Ela, supondo ser ele o jardineiro."</div>
+                
+                <div class="text-block">Verso 16, "e disse-lhe Jesus: Maria! Ela, voltando-se, lhe disse em hebraico: Raboni (que quer dizer Mestre)" Ouça isto. Recomendou-lhe Jesus: "Não me detenhas; porque ainda não subi para meu Pai"</div>
+                
+                <div class="text-block">Eu não quero gastar muito tempo nisso, mas eu quero que você perceba algo lindo aqui. Quem foi a primeira pessoa a tocar em Jesus quando Ele nasceu de uma virgem?</div>
+                
+                <div class="text-block">Maria. A virgem Maria. Quem foi a primeira pessoa a tocar em Jesus após seu segundo nascimento. Porque após a ressurreição, Ele é chamado de o Primogênito dentre os mortos.</div>
+                
+                <div class="text-block">Então, quem foi o primeiro a tocá-Lo? Ele diz: "Não me detenhas". A pessoa de quem sete demônios foram expulsos.</div>
+                
+                <div class="text-block">Portanto, temos a virgem, que símboliza pureza, e a mulher que tinha problemas. Você entende isso? Ele está revelando que há uma mudança nas estações.</div>
+                
+                <div class="text-block">Tudo bem, o versículo 19 é o que eu queria que você lesse. Ok, essa foi a Maria Madalena. Ok. O verso 19 diz: "Ao cair da tarde daquele dia, o primeiro da semana</div>
+                
+                <div class="text-block">trancadas as portas da casa onde estavam os discípulos com medo dos judeus veio Jesus, pôs-se no meio e disse-lhes: Paz seja convosco!"</div>
+                
+                <div class="text-block">Eu amo muito essa história. Eu adoro isso. Eu posso viver do Evangelho de João pelo resto da minha vida e ser um campista muito feliz.</div>
+                
+                <div class="text-block">Mas essa história me fascina. Isso é claro, é depois da ressurreição de Jesus e os judeus estão, me desculpem. Os discípulos estão se escondendo porque estão com medo de serem os próximos.</div>
+                
+                <div class="text-block">Eles estão pensando que os líderes judeus estão conspirando contra eles para que ele também sejam crucificados. E então eles estão se escondendo. E Jesus sabe onde eles estão.</div>
+                
+                <div class="text-block">E Ele simplesmente atravessa a parede e aparece no meio deles. Agora, quantos de vocês sabem que quando você está se escondendo.</div>
+                
+                <div class="text-block">E você acha que é o próximo. E alguém atravessa a parede isso realmente não ajuda você com seus problemas de medo?</div>
+                
+                <div class="text-block">Isso não é muito útil. E então não importa se Ele diz "paz seja convosco". Não faz absolutamente nenhuma diferença.</div>
+                
+                <div class="text-block">Então Jesus diz: "paz seja convosco". Eu amo muito isso. Eu adoro ver a humanidade deles aqui. No verso 20, "E, dizendo isto, lhes mostrou as mãos e o lado</div>
+                
+                <div class="text-block">Alegraram-se, portanto, os discípulos ao verem o Senhor". Bem, o que isso significa então? - Alegraram-se portanto Isso significa que na primeira vez eles não ficaram tão felizes.</div>
+                
+                <div class="text-block">Quando Ele simplesmente aparece na sala, eles não ficaram muito felizes. Eles estavam com sérios problemas porque eles estavam morrendo de medo.</div>
+                
+                <div class="text-block">Dessa manifestação, eles já estão assustados. E então Ele entra. Isso não os ajudou com seus problemas de medo. Ele disse: paz.</div>
+                
+                <div class="text-block">Mas isso entrou por um ouvido e saiu pelo outro. Eles não receberam nenhuma paz com essa frase. E então Ele lhes mostrou suas mãos e o seu lado.</div>
+                
+                <div class="text-block">Ele mostrou a eles as cicatrizes da sua crucificação, quando eles perceberam quem Ele era. Olha o que ele faz, Ele diz.</div>
+                
+                <div class="text-block">Lhes mostrou as mãos e o lado, versículo 21. Disse-lhes, pois, Jesus outra vez, porque eles não entenderam da primeira vez.</div>
+                
+                <div class="text-block">"Paz seja convosco! Assim como o Pai me enviou, eu também vos envio". Esta é uma história tão bonita, Jesus modelou para esses caras durante três anos</div>
+                
+                <div class="text-block">e meio, como o Pai é, o que o Pai quer que seus filhos façam E agora, deveria estar clara a tarefa que eles receberam.</div>
+                
+                <div class="text-block">E, no entanto, quando você faz declarações como por exemplo Jesus é a perfeita teologia perfeita, as pessoas ficam muito chateadas porque</div>
+                
+                <div class="text-block">eles entenderam outras coisas que estão fora do propósito de Deus em como ser um cristão e como viver uma vida com Cristo.</div>
+                
+                <div class="text-block">Bem, isso não está em equilíbrio. Jesus não está equilibrado. Eu sou discípulo de Jesus. Eu não sou um discípulo de Jó.</div>
+                
+                <div class="text-block">Eu não sou discípulo de João Batista, ou Elias, ou Adão ou qualquer outra pessoa. Davi. Não somos discípulos deles.</div>
+                
+                <div class="text-block">Somos seguidores de Jesus. E o nosso privilégio e a nossa responsabilidade é seguir Jesus como Ele seguiu o Pai.</div>
+                
+                <div class="text-block">Então, como Ele me enviou, eu também vos envio. Olha o que Ele faz a seguir. Ele sopra sobre eles.</div>
+                
+                <div class="text-block">E no verso 22, e Ele diz: "Recebei o Espírito Santo". Gostaria de sugerir que você e eu somos carregadores da presença de Deus.</div>
+                
+                <div class="text-block">Nós não controlamos e não manipulamos a presença. Nós não conduzimos deliberadamente. Não é nada disso. Devemos viver sob a influência e a impressionante natureza</div>
+                
+                <div class="text-block">do Espírito Santo deixando que a impressōes Dele nos impulsione a fazer o que Jesus faria. E você se lembra quando Jesus disse, sempre quando entrardes digam primeiro paz seja com essa casa?</div>
+                
+                <div class="text-block">Eu acho que os discípulos não faziam ideia do que Ele estava falando, você sabe, eu não sei. Eu imagino que eles eram como eu.</div>
+                
+                <div class="text-block">Jesus diz, quando você entra em uma casa, digam paz seja sobre essa casa. E um dos discípulos olha para o outro dizendo</div>
+                
+                <div class="text-block">Você tem alguma ideia do que isso significa? O que você faz, você vai e joga a paz na casa?</div>
+                
+                <div class="text-block">Como você faz como você libera isso? Então. Estou supondo que eles não têm noção, mas neste momento, eles estão escondidos na casa.</div>
+                
+                <div class="text-block">Eles estão morrendo de medo. Jesus entra. E o que Ele faz? Ele respira sobre eles e diz: "Recebei o Espírito Santo."</div>
+                
+                <div class="text-block">O Espírito Santo é aquela pomba da paz. Qual é o ponto? Eu não quero tornar isso muito abstrato. Basicamente, isso significa que você e eu somos colaboradores.</div>
+                
+                <div class="text-block">Nós não apenas representamos o Senhor em ação, conduta e caráter no ministério, mas na verdade nós O carregamos. Ele repousa sobre nós.</div>
+                
+                <div class="text-block">Ele é um Deus que quer ser divulgado, por assim dizer, se você puder imaginar. Noé. Quando ele teve a pomba após o dilúvio ter continuado</div>
+                
+                <div class="text-block">por todo aquele tempo e ele solta um corvo e o corvo nunca mais volta. Eu não sei o que aconteceu com ele se ele cometeu suicídio ou o que ele fez.</div>
+                
+                <div class="text-block">Mas com o lançamento da pomba, a pomba volta porque não havia lugar para repousar. Mas quando finalmente havia um lugar para repousar, a pomba nunca mais voltou.</div>
+                
+                <div class="text-block">Essa é a imagem de liberar a presença de Deus em um ambiente. Pense nisso. Você e eu temos o privilégio de representar o Pai.</div>
+                
+                <div class="text-block">Como? Fazendo o que Jesus fazia. Podemos chegar e entrar na casa de um vizinho. Podemos trazer a presença, a graça, a bondade, a misericórdia de Deus.</div>
+                
+                <div class="text-block">Nós podemos trazer Seus propósitos para a vida das pessoas. Quando vemos alguém com conflito, aflição ou tormento ou o que quer que seja</div>
+                
+                <div class="text-block">nós temos o privilégio de levar essa resposta, essa solução para esse ambiente. Mas não é apenas uma mensagem, e eu nunca quero minimizar o brilho da mensagem</div>
+                
+                <div class="text-block">mas é uma mensagem que carrega e revela uma pessoa. E esse é o ponto. Você e eu, na nossa vida, no nosso ministério, colaboramos</div>
+                
+                <div class="text-block">com Deus para fazer o que Jesus disse para fazermos. Como o Pai me enviou, eu vos envio. Qual foi o primeiro ato dele?</div>
+                
+                <div class="text-block">Ele soprou o Espírito Santo. O primeiro. O primeiro exemplo que Ele deu sobre a missão de vida deles . Ao respirar sobre eles, Ele disse: Recebai o Espírito Santo.</div>
+                
+                <div class="text-block">Muito parecido com Noé durante o dilúvio, ele que liberou a pomba. Você e eu somos pessoas que carregam a presença do Senhor.</div>
+                
+                <div class="text-block">Em 2 Coríntios 3, eu acho que é isso, diz o Espírito Santo. O Espírito é o Senhor. Então, em outras palavras, o senhorio de Jesus em nossa vida é demonstrado</div>
+                
+                <div class="text-block">por nossa ternura para com o Espírito Santo. Isso é o que ilustra o senhorio de Jesus. Não são só as palavras que saem da minha boca.</div>
+                
+                <div class="text-block">Não é só você sabe, dar todos os meus pertences para os pobres. Eu faço isso e aquilo Não é isso.</div>
+                
+                <div class="text-block">É minha vontade de fazer o que quer que o Espírito Santo esteja fazendo, o que quer que Ele esteja dizendo.</div>
+                
+                <div class="text-block">É assim que o Senhorio de Jesus é demonstrado. Isso faz sentido? Então para mim essa questão da bondade de Deus é a pedra angular de toda teologia.</div>
+                
+                <div class="text-block">Se não for, então quando houver um problema eu vou questionar a Sua bondade. É assim que funciona para mim.</div>
+                
+                <div class="text-block">E eu realmente deixo que vocês tirem suas próprias conclusões, mas é assim que funciona para mim. A pedra angular é a única peça que, se for removida</div>
+                
+                <div class="text-block">o resto da parede fica comprometida. A pedra angular é aquela que estabelece os parâmetros e que mantêm tudo unido. E esse pensamento de que a bondade de Deus é pedra angular de toda teologia sendo é importante.</div>
+                
+                <div class="text-block">Por quê? Porque a vida está cheia de todos os tipos de circunstâncias cruéis, problemas, desafios e questões. E se meu entendimento sobre a bondade de Deus não estiver intacto e seguro</div>
+                
+                <div class="text-block">então, quando eu tiver um problema, eu vou questionar a Deus ou a mim mesmo? Normalmente não começamos a questionar Ele porque sabemos melhor do que isso.</div>
+                
+                <div class="text-block">Então, o que fazemos é questionar a representação Dele na Terra, que somos nós mesmos. Nós menosprezamos a nós mesmos.</div>
+                
+                <div class="text-block">Nós pensamos se eu tivesse jejuado, se eu tivesse orado mais, se eu tivesse feito isso ou aquilo. E nós apontamos</div>
+                
+                <div class="text-block">digamos assim, a espada do Senhor contra nós mesmos. E se isso trouxesse maturidade, seria incrível. Mas isso nunca acontece.</div>
+                
+                <div class="text-block">Isso só mina a nossa fé. Isso nunca nos ajuda a nos tornarmos mais parecidos com Jesus. Ninguém jamais foi disciplinado para se tornar mais santo.</div>
+                
+                <div class="text-block">Devo dizer, ninguém jamais foi punido para ter mais santidade. A punição nunca leva à santidade. Se autoflagelar ou receber punição de outra pessoa, não nos leva a ser mais santos.</div>
+                
+                <div class="text-block">Então, aqui está esse entendimento sobre a bondade de Deus. Isso é tão valioso! Se esse entendimento não estiver intacto, se não for estável, se não for</div>
+                
+                <div class="text-block">a pedra angular, de todo o meu pensamento e todos os meus valores e as lentes através das quais eu vejo a vida vão estar desalinhados</div>
+                
+                <div class="text-block">e muitas perguntas virão à minha mente. E Isso exigirá muita energia espiritual, emocional e mental para tentar resolver, então quando todas essas questões estão firmadadas</div>
+                
+                <div class="text-block">em um único pensamento de que Deus é realmente e constantemente sempre bom. Ele é um Pai perfeito e isso nunca muda.</div>
+                
+                <div class="text-block">Não sei se isso está fazendo sentido para você. É como quando algo desafiador acontece. Eu me lembro de quando meu pai morreu, meu pai se mudou para cá.</div>
+                
+                <div class="text-block">Ele era um grande líder apostólico, ele era da Assembléia de Deus um homem muito ungido. Ele era pastor desde sempre e era muito amado porque ele tinha</div>
+                
+                <div class="text-block">esse dom extraordinário de misericórdia na sua vida. Ele era simplesmente um criador de tendências de maneira que ele fazia o inesperado para ajudar as pessoas feridas.</div>
+                
+                <div class="text-block">Ele parecia atrair pessoas que tinham muitos problemas. E ele morreu aqui há 13 anos. E eu me lembro quando ele morreu, ele morreu de uma doença que vimos outras pessoas serem curadas.</div>
+                
+                <div class="text-block">Então, há um mistério. Ele veio para aqui, para nos ajudar com o avivamento. Ele adorava o que estava acontecendo aqui e ele quis vir para estar lado a lado e servir.</div>
+                
+                <div class="text-block">E então temos, confusão. Temos perda, temos decepção. Há uma dor horrível. Há culpa Você pode se culpar. E dizer eu não fiz isso ou aquilo o suficiente.</div>
+                
+                <div class="text-block">Eu achei que eu tinha orado com fé, mas eu acho que eu não orei direto. Há toda essa coisa de introspecção e</div>
+                
+                <div class="text-block">todos esses pensamentos que se acumulam. Se você questionar a bondade de Deus, você pode acabar dizendo: "bem, Deus colocou essa doença nele, porque Ele tinha um propósito maior."</div>
+                
+                <div class="text-block">E, no entanto, você nunca vai encontrar Jesus dando essa explicação. E porque eu não encontro isso em Jesus, eu rejeito todos os outros exemplos.</div>
+                
+                <div class="text-block">Jesus tem que ilustrar para mim como o Pai é. E então, se Ele não colocou a culpa no Pai, então eu me recuso a fazer isso.</div>
+                
+                <div class="text-block">Quando a pedra angular do seu pensamento, a pedra angular de sua fé é a bondade de Deus. Você responde de forma diferente.</div>
+                
+                <div class="text-block">Primeiro de tudo. Tem que ser tudo bem para nós vivermos com mistério. Caso contrário, você nunca desenvolverá uma vida de confiança.</div>
+                
+                <div class="text-block">A confiança só é desenvolvida num cenário onde há mistério. Coisas que você não consegue explicar, coisas que você não controla, coisas que você não entende.</div>
+                
+                <div class="text-block">Todos esses tipos de coisas. Coisas que talvez doam. Coisas amargas, coisas que causam perda. A única coisa que não pode aparecer no meu radar é que isso é culpa de Deus.</div>
+                
+                <div class="text-block">Porque, número um, não é! Porque vemos isso em Jesus. Eu estaria acreditando em uma mentira, número um. Número dois, se eu começar a culpá-Lo, eu vou criar dentro de mim uma desconfiança.</div>
+                
+                <div class="text-block">Então na próxima vez que houver um problema, eu não vou até Ele, eu vou atė outra pessoa. Você vê como isso simplesmente mina a vida que temos como filhos de Deus</div>
+                
+                <div class="text-block">como filhos e filhas do Deus Todo-Poderoso? E então, para mim, o processo foi. Não sei por que meu pai morreu ao invés de ser curado.</div>
+                
+                <div class="text-block">Eu acredito que Deus pode usar isso de uma forma poderosa. A capacidade de Deus de reverter qualquer situação para Sua glória e para anossa força é impressionante.</div>
+                
+                <div class="text-block">Ele é tão bom nisso que a Igreja durante décadas O culpou por problemas, porque Ele é muito bom em usar estes para o nosso bem.</div>
+                
+                <div class="text-block">Mas o fato de Ele usar esses problemas em nosso favor, não significa que Ele seja o autor deles. Então, número um, eu tenho que reconhecer que Deus é capaz e Ele vai usar isso para Sua glória e para minha força.</div>
+                
+                <div class="text-block">Número um. Número dois, eu não devo culpá-lo e eu não devo culpar a mim mesmo se eu me culpar eu vou minar minha própria confiança e fé</div>
+                
+                <div class="text-block">e isso vai virar um parâmetro para minha vida e eu vou me dar um tiro no meu pé na minha tentativa de agradá-Lo e servi-Lo bem.</div>
+                
+                <div class="text-block">E assim, ao fazer isso. Bom, para mim isso tudo se resumiu no momento Em que eu estava perante o Senhor. E, de fato, como família, todos nós estávamos ao redor de sua cama e ele havia falecido.</div>
+                
+                <div class="text-block">E eu expressei para nossa família nossa responsabilidade de que o manto que ele carregava nós precisaríamos carregar como família agora.</div>
+                
+                <div class="text-block">Era um verdadeiro, verdadeiro adorador. O núcleo de seu ser, era ser um adorador. Então eu conversei um pouco com nossa família.</div>
+                
+                <div class="text-block">Nós ficamos em volta da cama dele. Com ele em seu estado sem vida, e nós começamos a agradecer a Deus por sua bondade.</div>
+                
+                <div class="text-block">E começamos a render louvores. E começamos a ministrar ao Senhor. E meu pensamento é esse. Em primeiro lugar, o que fizemos foi genuíno, pois eu reconheço que Ele é bom.</div>
+                
+                <div class="text-block">Há uma força interna que você tem simplesmente porque você está ciente da bondade Dele. E nessa bondade, Ele te aceita e te envolve completamente.</div>
+                
+                <!-- Seção de Imagens -->
+                <div class="images-section">
+                    <div class="section-title">
+                        <i class="fas fa-images"></i>
+                        <h3>Continuação em Imagens</h3>
+                    </div>
+                    
+                    <div class="images-list" id="imagesList">
+                        <!-- As imagens serão inseridas aqui pelo JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Mensagem Final -->
+                <div class="final-message">
+                    <h3><i class="fas fa-flag-checkered"></i> Final da Aula</h3>
+                    <p>Esta é a conclusão da aula da Semana 16 sobre "Deus é Bom". O conteúdo completo está disponível no texto e nas imagens acima.</p>
+                    <p style="margin-top: 10px; font-size: 13px; color: var(--text-light);">
+                        <i class="fas fa-image"></i> Total de 30 imagens | Duração total: 50:07 minutos
+                    </p>
+                </div>
+            </div>
+
+            <div class="lesson-footer">
+                <div class="duration">
+                    <i class="fas fa-clock"></i>
+                    <span>Duração total da aula: 50:07 minutos</span>
+                </div>
+                <div>
+                    <button class="btn btn-accent" id="scrollTopBtn">
+                        <i class="fas fa-arrow-up"></i> Voltar ao Topo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Processamento de Aulas -->
+        <div class="processing-section">
+            <div class="processing-header">
+                <i class="fas fa-cogs"></i>
+                <h3>Processando as Aulas</h3>
+            </div>
+            <div class="processing-content">
+                <div class="processing-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timeDisplay">18:30</span>
+                </div>
+                <p class="processing-message">
+                    As aulas estão sendo processadas e organizadas. Volte aqui às <strong>18:30hs</strong> para visualizar o conteúdo atualizado. 
+                    O sistema está organizando automaticamente todo o material para facilitar seu estudo.
+                </p>
+                
+                <div class="lesson-list">
+                    <div class="lesson-item">
+                        <div>
+                            <strong>Semana 16 - Deus é Bom (Parte 1)</strong>
+                            <p style="color: var(--text-light); font-size: 12px; margin-top: 3px;">Bill Johnson | Primeiro Ano</p>
+                        </div>
+                        <div class="lesson-item-status status-ready">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Pronto</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-item">
+                        <div>
+                            <strong>Semana 16 - Deus é Bom (Parte 2)</strong>
+                            <p style="color: var(--text-light); font-size: 12px; margin-top: 3px;">Bill Johnson | Primeiro Ano</p>
+                        </div>
+                        <div class="lesson-item-status status-ready">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Pronto</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-item">
+                        <div>
+                            <strong>Semana 17 - Fé e Milagres</strong>
+                            <p style="color: var(--text-light); font-size: 12px; margin-top: 3px;">Carlos Mendes | Primeiro Ano</p>
+                        </div>
+                        <div class="lesson-item-status status-pending">
+                            <i class="fas fa-clock"></i>
+                            <span>Disponível às 18:30</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-item">
+                        <div>
+                            <strong>Semana 18 - Espírito Santo</strong>
+                            <p style="color: var(--text-light); font-size: 12px; margin-top: 3px;">Maria Oliveira | Primeiro Ano</p>
+                        </div>
+                        <div class="lesson-item-status status-pending">
+                            <i class="fas fa-clock"></i>
+                            <span>Disponível às 18:30</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="refreshBtn" style="margin-top: 20px;">
+                    <i class="fas fa-sync-alt"></i> Atualizar Lista de Aulas
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para impressão/PDF -->
+    <div class="modal" id="printModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Exportar Aula</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <p style="margin-bottom: 20px; color: var(--text-light); font-size: 13px;">
+                Escolha uma opção para exportar o conteúdo da aula. O material será organizado automaticamente para impressão ou download.
+            </p>
+            
+            <div class="print-options">
+                <div class="print-option" id="directPrint">
+                    <i class="fas fa-print"></i>
+                    <h4>Imprimir Direto</h4>
+                    <p>Imprima a aula diretamente na sua impressora configurada</p>
+                </div>
+                
+                <div class="print-option" id="savePDF">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>Salvar como PDF</h4>
+                    <p>Baixe um arquivo PDF organizado da aula completa</p>
+                </div>
+                
+                <div class="print-option" id="previewPrint">
+                    <i class="fas fa-eye"></i>
+                    <h4>Pré-visualizar</h4>
+                    <p>Veja como ficará organizado antes de imprimir</p>
+                </div>
+                
+                <div class="print-option" id="customizePrint">
+                    <i class="fas fa-cog"></i>
+                    <h4>Personalizar</h4>
+                    <p>Escolha o que incluir e o layout da exportação</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px;">
+                <button class="btn" id="cancelPrint" style="background-color: #e0e0e0;">Cancelar</button>
+                <button class="btn btn-primary" id="confirmPrint">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-book-open"></i>
+                    <div>
+                        <h3 style="font-size: 18px;">Organizador de Aulas</h3>
+                        <p class="footer-info">Sistema de organização e exportação de conteúdo para estudos e aulas.</p>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-size: 13px; margin-bottom: 5px;">Desenvolvido para otimizar o aprendizado</p>
+                    <p style="font-size: 12px; color: #bdc3c7;">Funcionalidades: Impressão, PDF, Organização Automática</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Organizador de Aulas. Todos os direitos reservados. | Conteúdo: Semana 16 - Deus é Bom por Bill Johnson
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Elementos do DOM
+        const printBtn = document.getElementById('printBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const printModal = document.getElementById('printModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelPrint = document.getElementById('cancelPrint');
+        const confirmPrint = document.getElementById('confirmPrint');
+        const directPrint = document.getElementById('directPrint');
+        const savePDF = document.getElementById('savePDF');
+        const previewPrint = document.getElementById('previewPrint');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const imagesList = document.getElementById('imagesList');
+        
+        // Gerar lista de imagens locais
+        function generateImagesList() {
+            // Gerar imagens de 2 a 31 (30 imagens no total)
+            for (let i = 2; i <= 31; i++) {
+                const imageItem = document.createElement('div');
+                imageItem.className = 'image-item';
+                
+                imageItem.innerHTML = `
+                    <div class="image-container">
+                        <img src="img/${i}.png" alt="Imagem ${i}" loading="lazy" 
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/800x400/3498db/ffffff?text=Imagem+${i}+(não+encontrada)';">
+                    </div>
+                    <div class="image-info">
+                        <div class="image-name">
+                            <i class="fas fa-image"></i>
+                            ${i}.png
+                        </div>
+                        <div class="image-number">
+                            Imagem ${i}
+                        </div>
+                    </div>
+                `;
+                imagesList.appendChild(imageItem);
+            }
+        }
+        
+        // Chamar a função para gerar a lista de imagens
+        generateImagesList();
+        
+        // Variáveis de controle
+        let selectedOption = 'directPrint';
+        
+        // Abrir modal de impressão
+        printBtn.addEventListener('click', () => {
+            printModal.style.display = 'flex';
+        });
+        
+        // Botão de download PDF (ação direta)
+        downloadBtn.addEventListener('click', () => {
+            generatePDF('download');
+        });
+        
+        // Fechar modal
+        closeModal.addEventListener('click', () => {
+            printModal.style.display = 'none';
+        });
+        
+        cancelPrint.addEventListener('click', () => {
+            printModal.style.display = 'none';
+        });
+        
+        // Selecionar opção de impressão
+        directPrint.addEventListener('click', () => {
+            selectOption('directPrint');
+        });
+        
+        savePDF.addEventListener('click', () => {
+            selectOption('savePDF');
+        });
+        
+        previewPrint.addEventListener('click', () => {
+            selectOption('previewPrint');
+        });
+        
+        function selectOption(option) {
+            // Remover seleção anterior
+            document.querySelectorAll('.print-option').forEach(el => {
+                el.style.borderColor = 'transparent';
+                el.style.backgroundColor = '#f8f9fa';
+            });
+            
+            // Adicionar seleção atual
+            document.getElementById(option).style.borderColor = 'var(--secondary)';
+            document.getElementById(option).style.backgroundColor = '#e3f2fd';
+            
+            selectedOption = option;
+        }
+        
+        // Confirmar ação de impressão/PDF
+        confirmPrint.addEventListener('click', () => {
+            printModal.style.display = 'none';
+            
+            switch(selectedOption) {
+                case 'directPrint':
+                    generatePDF('print');
+                    break;
+                case 'savePDF':
+                    generatePDF('download');
+                    break;
+                case 'previewPrint':
+                    generatePDF('open');
+                    break;
+                default:
+                    generatePDF('download');
+            }
+        });
+        
+        // Função para gerar PDF
+        function generatePDF(action = 'download') {
+            // Elemento a ser convertido para PDF
+            const element = document.getElementById('lessonContent');
+            
+            // Configurações do PDF
+            const opt = {
+                margin: [15, 15, 15, 15],
+                filename: 'Aula_Semana16_DeusEBom_Parte2_Completa.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                },
+                pagebreak: { mode: 'avoid-all' }
+            };
+            
+            // Ações diferentes baseadas no parâmetro
+            if (action === 'download') {
+                html2pdf().set(opt).from(element).save();
+                showNotification('PDF está sendo baixado...', 'success');
+            } 
+            else if (action === 'print') {
+                html2pdf().set(opt).from(element).toPdf().get('pdf').then(function(pdf) {
+                    window.open(pdf.output('bloburl'), '_blank');
+                });
+                showNotification('Preparando para impressão...', 'info');
+            }
+            else if (action === 'open') {
+                html2pdf().set(opt).from(element).toPdf().get('pdf').then(function(pdf) {
+                    window.open(pdf.output('bloburl'), '_blank');
+                });
+                showNotification('Abrindo pré-visualização...', 'info');
+            }
+        }
+        
+        // Botão para voltar ao topo
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Botão de atualizar
+        refreshBtn.addEventListener('click', () => {
+            showNotification('Lista de aulas atualizada!', 'success');
+            
+            // Simular atualização dos status
+            setTimeout(() => {
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                
+                if (hours >= 18 && minutes >= 30) {
+                    document.querySelectorAll('.status-pending').forEach(status => {
+                        status.innerHTML = '<i class="fas fa-check-circle"></i><span>Pronto</span>';
+                        status.classList.remove('status-pending');
+                        status.classList.add('status-ready');
+                    });
+                    showNotification('Todas as aulas estão disponíveis agora!', 'success');
+                }
+            }, 1000);
+        });
+        
+        // Simular contador para a seção de processamento
+        function updateTimeDisplay() {
+            const now = new Date();
+            const timeDisplay = document.getElementById('timeDisplay');
+            
+            // Mostrar hora atual formatada
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            
+            timeDisplay.textContent = `${hours}:${minutes}`;
+            
+            // Verificar se já são 18:30
+            if (hours === '18' && minutes === '30') {
+                // Atualizar status das aulas pendentes
+                document.querySelectorAll('.status-pending').forEach(status => {
+                    status.innerHTML = '<i class="fas fa-check-circle"></i><span>Pronto</span>';
+                    status.classList.remove('status-pending');
+                    status.classList.add('status-ready');
+                });
+                
+                // Mostrar notificação
+                showNotification('Aulas processadas e disponíveis!', 'success');
+            }
+        }
+        
+        // Atualizar o relógio a cada minuto
+        updateTimeDisplay();
+        setInterval(updateTimeDisplay, 60000);
+        
+        // Função para mostrar notificações
+        function showNotification(message, type) {
+            // Remover notificação anterior se existir
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Criar nova notificação
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Estilos da notificação
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: ${type === 'success' ? '#27ae60' : '#3498db'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease;
+                font-size: 14px;
+            `;
+            
+            // Adicionar ao corpo do documento
+            document.body.appendChild(notification);
+            
+            // Remover após 5 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // Adicionar estilos de animação para notificações
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Selecionar primeira opção por padrão
+        selectOption('directPrint');
+    </script>
+</body>
+</html>
